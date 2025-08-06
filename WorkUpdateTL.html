@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Lead Dashboard</title>
+  <link rel="stylesheet" href="WorkUpdateTL.css">
+</head>
+<body>
+  <div class="main">
+  <h1>Team Lead Dashboard</h1>
+
+  <div class="TlMainGrid">
+    <div class="card" id="Team Work Progress" role="button">
+      <h3>Team_Work<h3>
+    </div>
+    <div class="card" id="Reports" role="button">
+      <h3>Reports<h3>
+    </div>
+    <div class="card" id="Register New Team member" role="button">
+      <h3>Registations<h3>
+    </div>
+  </div>
+  <div class="Team_Reports">
+      <div class="userSlection">
+      <input id="user" placeholder="Enter the email">
+      <label for="entryDate">Select Date:</label>
+      <input type="date" id="entryDate">
+      <button id="fetch">Fetch</button>
+   
+       </div>
+    <div class="report-section">
+      
+      <table id="report-whatsapp" class="reports">
+        <thead>
+          <tr>
+            <th>Domain</th>
+            <th>Query Received Time</th>
+            <th>Query Acknowledge Time</th>
+            <th>Query Resolve Date</th>
+            <th>Query Resolve Time</th>
+            <th>Query Type</th>
+            <th>Issue Type</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      
+      <table id="report-email" class="reports">
+        <thead>
+          <tr>
+            <th>Domain</th>
+            <th>Query Received Time</th>
+            <th>Query Acknowledge Time</th>
+            <th>Query Resolve Date</th>
+            <th>Query Resolve Time</th>
+            <th>Query Type</th>
+            <th>Issue Type</th>
+            <th>Duplicate OR CC</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      
+      <table id="report-calls" class="reports">
+        <thead>
+          <tr>
+            <th>Domain</th>
+            <th>Client Number</th>
+            <th>Slot Intervals</th>
+            <th>Call Type</th>
+            <th>Issue</th>
+            <th>Issue Type</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <table id="report-works" class="reports">
+        <thead>
+          <tr>
+            <th>Work Received Time</th>
+            <th>Work Resolve Date</th>
+            <th>Work Resolve Time</th>
+            <th>Work Name</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <table id="report-learnings" class="reports">
+        <thead>
+          <tr>
+            <th>Topic's or Things Learned</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="Final">
+        <div id="pregress_report" class="Final_report">
+          <h3>Progress Report</h3>
+          <table id="report-pregress" class="reports">
+            <thead>
+              <tr>
+                <th>Channel</th>
+                <th>Query Count</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div id="chart" class="Final_report">
+          <canvas id="queryChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+  <script src="WorkUpdateTL.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    background-color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 40px;
+  }
+  
+  .main-container {
+    max-width: 1000px;
+    margin: auto;
+    text-align: center;
+  }
+  
+  h1 {
+    font-size: 36px;
+    margin-bottom: 40px;
+    color: #1a237e;
+  }
+  
+  .grid-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 0fr); /* 3 columns */
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .grid-buttons button {
+    width: 250px;
+    height: 120px;
+    background-color: #e0e0e0;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .grid-buttons button:hover {
+    background-color: #d5d5d5;
+    transform: translateY(-2px);
+  }
+  .TeamLeadDashBoard {
+    grid-column: 1 / -1;
+    display: flex;
+    
+ 
+    justify-content: center;
+    
+  }
+  

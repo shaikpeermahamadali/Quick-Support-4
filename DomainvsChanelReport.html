@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Domain vs Chanel Report</title>
+  <style>
+   body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: white;
+  margin: 0;
+  padding: 30px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+h1, h2 {
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+input[type="date"],
+select,
+input[type="text"] {
+  padding: 10px 15px;
+  border: 2px solid #dcdcdc;
+  border-radius: 8px;
+  font-size: 16px;
+  width: 200px;
+  margin-right: 10px;
+  outline: none;
+  transition: border 0.3s ease;
+}
+
+input[type="date"]:focus,
+select:focus,
+input[type="text"]:focus {
+  border-color: #000;
+}
+
+button {
+    background-color: #003366;
+  color: white;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 30px;
+  border: 1px solid #ddd;
+}
+
+th, td {
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background-color: #f9f9f9;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+td {
+  font-size: 14px;
+}
+
+#chartContainer {
+  margin-top: 40px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+/* #reportTable{
+    display: none;
+} */
+#reportChart{
+  max-width: 100%;
+  max-height: 500px;
+}
+.toast-notification {
+  position: fixed;
+  top: 20px;
+  right: -400px; /* Start off-screen */
+  background-color: #f44336; /* Red for error */
+  color: white;
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 9999;
+  animation: slideIn 0.5s forwards;
+}
+
+/* Slide in from right */
+@keyframes slideIn {
+  to {
+    right: 20px;
+  }
+}
+
+/* Slide out to right */
+.toast-exit {
+  animation: slideOut 0.5s forwards;
+}
+
+@keyframes slideOut {
+  to {
+    right: -400px;
+    opacity: 0;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <h2>Domain vs Chanel Report</h2>
+
+  <label for="domain">Enter Domain (optional):</label>
+  <input type="text" id="domain" placeholder="e.g. staging" />
+
+  <label for="start">Start Date:</label>
+  <input type="date" id="start" />
+
+  <label for="end">End Date:</label>
+  <input type="date" id="end" />
+
+  <button onclick="generateReport()">Generate Report</button>
+
+  <table id="reportTable">
+    <thead id="reportTableHead">
+      <th>Domain</th>
+        <th>WhatsApp</th>
+        <th>Email</th>
+        <th>Exotel Calls</th>
+    </thead>
+    <tbody id="reportBody">
+      <!-- Filled by JS -->
+    </tbody>
+  </table>
+  <canvas id="reportChart" width="800" height="400" style="margin-top: 40px;"></canvas>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    
+    // reportTableHead.style.display="none";
+    function parseDate(str) {
+      const parts = str.split("-");
+      return new Date(parts[0], parts[1] - 1, parts[2]);
+    }
+
+    function generateReport() {
+      const reportTableHead =document.getElementById("reportTableHead");
+    const headtable=document.createElement("tr");
+    headtable.innerHTML=` <th>Domain</th>
+        <th>WhatsApp</th>
+        <th>Email</th>
+        <th>Exotel Calls</th>`;
+        reportTableHead.appendChild(headtable);
+      // reportTableHead.innerHTML=`<tr>
+      //   <th>Domain</th>
+      //   <th>WhatsApp</th>
+      //   <th>Email</th>
+      //   <th>Exotel Calls</th>
+      // </tr>`;
+      const domainInput = document.getElementById("domain").value.trim().toLowerCase();
+      const start = document.getElementById("start").value;
+      const end = document.getElementById("end").value;
+      const reportBody = document.getElementById("reportBody");
+      
+      if (!start || !end) {
+        showErrorToast("Please select both the dates","red")
+        return;
+      }
+
+      const startDate = parseDate(start);
+      const endDate = parseDate(end);
+      const rawData = JSON.parse(localStorage.getItem("workData") || "{}");
+
+      const report = {};
+
+      for (const user in rawData) {
+        const userDates = rawData[user];
+        for (const date in userDates) {
+          const currentDate = parseDate(date);
+          if (currentDate >= startDate && currentDate <= endDate) {
+            const channels = userDates[date];
+            for (const channel in channels) {
+              if (channel === "Works" || channel === "New Learnings") continue;
+
+              const entries = (channels[channel]?.entries) || [];
+              entries.forEach(entry => {
+                if (!entry.domain) return; // Skip entries with no domain
+const domain = entry.domain.toLowerCase();
+                if (domainInput && domain !== domainInput) return;
+
+                if (!report[domain]) {
+                  report[domain] = { WhatsApp: 0, Email: 0, "calls": 0 };
+                }
+
+                if (channel === "WhatsApp" || channel === "Email" || channel === "calls") {
+                  report[domain][channel] = (report[domain][channel] || 0) + 1;
+                }
+              });
+            }
+          }
+        }
+      }
+      
+      // Clear existing table
+      reportBody.innerHTML = "";
+
+      const domains = Object.keys(report);
+      if (domains.length === 0) {
+        reportBody.innerHTML = "<tr><td colspan='4'>No data available for the given filters.</td></tr>";
+        showErrorToast("No data available for the given filters.","red")
+        return;
+      }
+
+      // Render table rows
+      domains.forEach(domain => {
+        const row = document.createElement("tr");
+        const data = report[domain];
+        row.innerHTML = `
+          <td>${domain.charAt(0).toUpperCase() + domain.slice(1)}</td>
+          <td>${data.WhatsApp || 0}</td>
+          <td>${data.Email || 0}</td>
+          <td>${data["calls"] || 0}</td>
+        `;
+        reportBody.appendChild(row);
+      });
+    }
+
+    //graph
+    function parseDate(str) {
+  const parts = str.split("-");
+  return new Date(parts[0], parts[1] - 1, parts[2]);
+}
+
+let chartInstance = null;
+
+function generateReport() {
+  const domainInput = document.getElementById("domain").value.trim().toLowerCase();
+  const start = document.getElementById("start").value;
+  const end = document.getElementById("end").value;
+  const reportBody = document.getElementById("reportBody");
+
+  if (!start || !end) {
+    showErrorToast("Please select both the dates","red")
+    return;
+  }
+
+  const startDate = parseDate(start);
+  const endDate = parseDate(end);
+  const rawData = JSON.parse(localStorage.getItem("workData") || "{}");
+
+  const report = {};
+
+  for (const user in rawData) {
+    const userDates = rawData[user];
+    for (const date in userDates) {
+      const currentDate = parseDate(date);
+      if (currentDate >= startDate && currentDate <= endDate) {
+        const channels = userDates[date];
+        for (const channel in channels) {
+          if (channel === "Works" || channel === "New Learnings") continue;
+
+          const entries = (channels[channel]?.entries) || [];
+          entries.forEach(entry => {
+            if (!entry.domain) return; // Skip entries with no domain
+const domain = entry.domain.toLowerCase();
+            if (domainInput && domain !== domainInput) return;
+
+            if (!report[domain]) {
+              report[domain] = { WhatsApp: 0, Email: 0, "calls": 0 };
+            }
+
+            if (channel === "WhatsApp" || channel === "Email" || channel === "calls") {
+              report[domain][channel] = (report[domain][channel] || 0) + 1;
+            }
+          });
+        }
+      }
+    }
+  }
+
+  // Clear table
+  reportBody.innerHTML = "";
+
+  const domains = Object.keys(report);
+  if (domains.length === 0) {
+    reportBody.innerHTML = "<tr><td colspan='4'>No data available for the given filters.</td></tr>";
+    showErrorToast("No data fetched for the given filters","red")
+    if (chartInstance) {
+      chartInstance.destroy();
+    }
+    return;
+  }
+
+  // Render Table
+  domains.forEach(domain => {
+    const data = report[domain];
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${domain.charAt(0).toUpperCase() + domain.slice(1)}</td>
+      <td>${data.WhatsApp}</td>
+      <td>${data.Email}</td>
+      <td>${data["calls"]}</td>
+    `;
+    reportBody.appendChild(row);
+  });
+
+  // Prepare data for Chart.js
+  const chartLabels = domains.map(domain => domain.charAt(0).toUpperCase() + domain.slice(1));
+  const whatsappData = domains.map(d => report[d].WhatsApp);
+  const emailData = domains.map(d => report[d].Email);
+  const callData = domains.map(d => report[d]["calls"]);
+
+  const ctx = document.getElementById("reportChart").getContext("2d");
+
+  if (chartInstance) chartInstance.destroy(); // Prevent duplicates
+
+  chartInstance = new Chart(ctx, {
+    type: "bar",
+    data: {
+      labels: chartLabels,
+      datasets: [
+        {
+          label: "WhatsApp",
+          data: whatsappData,
+          backgroundColor: "#4caf50"
+        },
+        {
+          label: "Email",
+          data: emailData,
+          backgroundColor: "#c7a861"
+        },
+        {
+          label: "calls",
+          data: callData,
+          backgroundColor: "#2196f3"
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        title: {
+          display: true,
+          text: "Domain Wise Chanel Query count"
+        }
+      },
+      // scales: {
+      //   y: {
+      //     beginAtZero: true,
+      //     ticks: {
+      //       precision: 0
+      //     }
+      //   }
+      // }
+    }
+  });
+  showErrorToast("Feteched report successfullly","green")
+}
+function showErrorToast(message, color) {
+  const toast = document.createElement("div");
+  toast.className = "toast-notification";
+  toast.textContent = message;
+  toast.style.backgroundColor = color;
+  document.body.appendChild(toast);
+  setTimeout(() => {
+    toast.classList.add("toast-exit");
+    setTimeout(() => toast.remove(), 500);
+  }, 2500);
+}
+  </script>
+</body>
+</html>

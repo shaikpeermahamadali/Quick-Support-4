@@ -1,0 +1,266 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: white;
+  padding: 20px;
+  margin: 0;
+}
+
+h1, h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: #000;
+  text-align: center;
+}
+
+.container {
+  max-width: 1500px;
+  margin: 20px auto;
+  
+  padding: 20px;
+  border-radius: 8px;
+ 
+}
+
+.channel-buttons  {
+  display: flex;
+  
+  gap: 10px;
+  
+}
+.channel-buttons #DateOfEntry{
+  display: flex;
+  justify-content: start;
+
+
+}
+.channel-buttons button {
+  display: flex;
+  justify-content: end;
+  background-color: #003366;
+  color: white;
+ 
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.channel-buttons button:hover {
+  background: #003366;
+}
+
+.form-section {
+  margin-bottom: 30px;
+}
+
+.form-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input, select, textarea {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+}
+
+button[type="submit"] {
+  background-color: #2196F3;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button[type="submit"]:hover {
+  background-color: #1976D2;
+}
+
+/* .reports {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.reports th, .reports td {
+  padding: 10px;
+  border: 1px solid #ccc;
+  text-align: center;
+}
+
+.reports th {
+  background-color: #f2f2f2;
+  color: #333;
+} */
+canvas {
+  margin-top: 90px;
+  height: 350px;
+  max-width: 600px;
+  max-height: 300px;
+}
+
+.Final {
+  display: flex;           /* Enable horizontal layout */
+  gap: 40px;               /* Space between the two sections */
+  align-items: flex-start; /* Align items at top */
+}
+
+.Final_report {
+  flex: 1;                 /* Make both divs take equal width */
+}
+.report-section{
+  display: none;
+}
+/* input[type="date"],
+select,
+input[type="text"] {
+  padding: 10px 10px;
+  border: 2px solid #dcdcdc;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  font-size: 16px;
+  width: 205px;
+  margin-right: 10px;
+  outline: none;
+  transition: border 0.3s ease;
+} */
+
+input[type="date"]:focus,
+select:focus,
+input[type="text"]:focus {
+  border-color: #000;
+}
+button {
+  background-color: #003366;
+color: white;
+padding: 10px 25px;
+border: none;
+border-radius: 10px;
+font-size: 16px;
+cursor: pointer;
+transition: background 0.3s;
+}
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 30px;
+  border: 1px solid #ddd;
+}
+
+th, td {
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background-color: #f9f9f9;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+td {
+  font-size: 14px;
+}
+#hedding_report{
+  text-align: center;
+}
+
+
+.toast-notification {
+  position: fixed;
+  top: 20px;
+  right: -400px; /* Start off-screen */
+  background-color: #f44336; /* Red for error */
+  color: white;
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 9999;
+  animation: slideIn 0.5s forwards;
+}
+
+/* Slide in from right */
+@keyframes slideIn {
+  to {
+    right: 20px;
+  }
+}
+
+/* Slide out to right */
+.toast-exit {
+  animation: slideOut 0.5s forwards;
+}
+
+@keyframes slideOut {
+  to {
+    right: -400px;
+    opacity: 0;
+  }
+}
+input[type="time"] {
+              width: 100%;
+              padding: 12px;
+              font-size: 16px;
+              border: 1px solid #ccc;
+              border-radius: 8px;
+              appearance: none;           /* For Chrome */
+              -webkit-appearance: none;   /* For Safari */
+              -moz-appearance: none;      /* For Firefox */
+              background-color: #f9f9f9;
+              cursor: pointer;
+              position: relative;
+            }
+          
+            /* Removes the clock icon (Webkit) */
+            /* input[type="time"]::-webkit-calendar-picker-indicator {
+              display: none;
+              -webkit-appearance: none;
+            } */
+
+
+            
+    .form-group {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      font-family: Arial, sans-serif;
+    }
+
+    .form-group label {
+      width: 220px;
+      margin-right: 10px;
+      font-weight: bold;
+      color: #333;
+      
+    }
+
+    /* .form-group input {
+      flex: 1;
+      padding: 8px 12px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    } */
+    .form-group input,
+    .form-group select {
+      flex: 1;
+      padding: 8px 30px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background-color: #f9f9f9;
+    }
+    form {
+      max-width: 500px;
+      margin: 30px auto;
+      padding: 20px;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      background-color: #f9f9f9;
+    }

@@ -1,0 +1,237 @@
+/* teamlead.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: #fff;
+  }
+  
+  h1, h2 {
+    text-align: center;
+    color: #000;
+  }
+/*   
+  .reports {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+  
+  .reports th, .reports td {
+    padding: 10px;
+    border: 1px solid white;
+    text-align: left;
+  }
+  
+  .reports th {
+    background-color: white;
+    color: #333;
+  } */
+
+  .card {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* exactly 4 cards per row */
+    gap: 30px;
+    margin-top: 20px;
+    padding: 0 20px; /* Match the container's horizontal padding */
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+  }
+  
+  .card {
+    background-color: #d9d9d9;
+    padding: 40px 20px;
+    border-radius: 16px;
+    font-weight: bold;
+    font-size: 18px;
+    color: black;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    max-height: 30px;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  /* Hover effect */
+  .card:hover {
+    background-color: #c4c4c4;
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Click (active) effect */
+  .card:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  .TlMainGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* exactly 4 cards per row */
+    gap: 30px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    padding: 20px 20px; /* Match the container's horizontal padding */
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+    
+  }
+
+  .Team_Reports {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   margin-block: block;
+  }
+  
+  .Team_Reports {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+    border-width: 10px;
+    border-color: #000;
+  }
+  
+  .userSlection {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    align-items: center;
+  }
+  
+  .userSlection input,
+  .userSlection label,
+  .userSlection button {
+    font-size: 16px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+  
+  .userSlection input[type="date"] {
+    min-width: 160px;
+  }
+  
+  .userSlection button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+  
+  .userSlection button:hover {
+    background-color: #0056b3;
+  }
+
+  .count  {
+    
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    width: 600px;
+  }
+  .count input{
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+  }
+  .count button {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+ .count label {
+    margin-top: 10px;
+    display: block;
+    font-weight: bold;
+  }
+  .count h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .toast-notification {
+    position: fixed;
+    top: 20px;
+    right: -400px; /* Start off-screen */
+    background-color: #f44336; /* Red for error */
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    animation: slideIn 0.5s forwards;
+  }
+  
+  /* Slide in from right */
+  @keyframes slideIn {
+    to {
+      right: 20px;
+    }
+  }
+  
+  /* Slide out to right */
+  .toast-exit {
+    animation: slideOut 0.5s forwards;
+  }
+  
+  @keyframes slideOut {
+    to {
+      right: -400px;
+      opacity: 0;
+    }
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 30px;
+    border: 1px solid #ddd;
+  }
+  
+  th, td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+  }
+  
+  th {
+    background-color: #f9f9f9;
+    font-weight: 600;
+    font-size: 15px;
+    text-align: center;
+  }
+  
+  td {
+    font-size: 14px;
+    text-align: center;
+  }

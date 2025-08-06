@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Domain Query Report</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+      background-color: #f4f4f4;
+    }
+    h1 {
+      text-align: center;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2rem;
+    }
+    table, th, td {
+      border: 1px solid #888;
+    }
+    th, td {
+      padding: 0.75rem;
+      text-align: center;
+    }
+    th {
+      background-color: #555;
+      color: #fff;
+    }
+    canvas {
+      max-width: 500px;
+      margin: 0 auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Domain-wise Query Report</h1>
+
+  <div class="controls">
+    <label>
+      From:
+      <input type="date" id="startDate" />
+    </label>
+    <label>
+      To:
+      <input type="date" id="endDate" />
+    </label>
+    <button onclick="generateReport()">Fetch Report</button>
+  </div>
+
+  <table id="domainTable">
+    <thead>
+      <tr>
+        <th>Domain</th>
+        <th>Query Count</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <canvas id="domainPieChart"></canvas>
+
+  <script>
+    function parseDate(dateStr) {
+      const [year, month, day] = dateStr.split("-");
+      return new Date(`${year}-${month}-${day}`);
+    }
+
+    function generateReport() {
+      const start = document.getElementById("startDate").value;
+      const end = document.getElementById("endDate").value;
+      if (!start || !end) {
+        alert("Please select a valid date range.");
+        return;
+      }
+
+      const startDate = parseDate(start);
+      const endDate = parseDate(end);
+
+      const rawData = JSON.parse(localStorage.getItem("workData") || "{}");
+
+      const domainCount = {};
+
+      for (const user in rawData) {
+        const userDates = rawData[user];
+        for (const date in userDates) {
+          const currentDate = parseDate(date);
+          if (currentDate >= startDate && currentDate <= endDate) {
+            const channels = userDates[date];
+            for (const channel in channels) {
+              const channelData = channels[channel];
+              const entries = channelData.entries || [];
+              entries.forEach(entry => {
+                const domain = entry.domain || "Unknown";
+                domainCount[domain] = (domainCount[domain] || 0) + 1;
+              });
+            }
+          }
+        }
+      }
+
+      // Populate table
+      const tbody = document.querySelector("#domainTable tbody");
+      tbody.innerHTML = "";
+      for (const domain in domainCount) {
+        const row = document.createElement("tr");
+        row.innerHTML = `<td>${domain}</td><td>${domainCount[domain]}</td>`;
+        tbody.appendChild(row);
+      }
+
+      // Draw Pie Chart
+      const ctx = document.getElementById("domainPieChart").getContext("2d");
+      if (window.myChart) window.myChart.destroy(); // destroy previous chart if exists
+      window.myChart = new Chart(ctx, {
+        type: "pie",
+        data: {
+          labels: Object.keys(domainCount),
+          datasets: [{
+            data: Object.values(domainCount),
+            backgroundColor: Object.keys(domainCount).map(() =>
+              `hsl(${Math.random() * 360}, 70%, 70%)`
+            )
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              position: 'bottom'
+            },
+            title: {
+              display: true,
+              text: "Domain-wise Query Distribution"
+            }
+          }
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

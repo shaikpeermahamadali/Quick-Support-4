@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Unified Report Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+     body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: white;
+  margin: 0;
+  padding: 30px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+h1, h2 {
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+input[type="date"],
+select,
+input[type="text"] {
+  padding: 10px 15px;
+  border: 2px solid #dcdcdc;
+  border-radius: 8px;
+  font-size: 16px;
+  width: 200px;
+  margin-right: 10px;
+  outline: none;
+  transition: border 0.3s ease;
+}
+
+input[type="date"]:focus,
+select:focus,
+input[type="text"]:focus {
+  border-color: #000;
+}
+
+button {
+    background-color: #003366;
+  color: white;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 30px;
+  border: 1px solid #ddd;
+}
+
+th, td {
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+}
+
+th {
+  background-color: #f9f9f9;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+td {
+  font-size: 14px;
+}
+
+#chartContainer {
+  margin-top: 40px;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+}
+/* #reportTable{
+    display: none;
+} */
+#reportChart{
+  max-width: 100%;
+  max-height: 500px;
+}
+  </style>
+</head>
+<body>
+
+  <h2>Query Type Report</h2>
+
+  <label for="channel">Select Channel:</label>
+  <select id="channel">
+    <option value="">All</option>
+    <option>WhatsApp</option>
+    <option>Email</option>
+    <option>calls</option>
+  </select>
+
+  <label for="domain"> Select Domain:</label>
+  <input type="text" id="domain" placeholder="Ex: staging"/>
+
+  <label for="start">Start Date:</label>
+  <input type="date" id="start" />
+
+  <label for="end">End Date:</label>
+  <input type="date" id="end" />
+
+  <button onclick="generateReport()">Fetch Report</button>
+
+  <table id="reportTable">
+    <thead id="reportHeader"></thead>
+    <tbody id="reportBody"></tbody>
+  </table>
+
+  <canvas id="reportChart" width="400" height="200"></canvas>
+
+  <script>
+    function parseDate(str) {
+      const [year, month, day] = str.split("-");
+      return new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+    }
+
+    function generateReport() {
+      const selectedChannel = document.getElementById("channel").value;
+      const selectedDomain = document.getElementById("domain").value.trim().toLowerCase();
+      const start = document.getElementById("start").value;
+      const end = document.getElementById("end").value;
+
+      if (!start || !end) {
+        alert("Please select both start and end dates.");
+        return;
+      }
+
+      const startDate = parseDate(start);
+      const endDate = parseDate(end);
+      const rawData = JSON.parse(localStorage.getItem("workData") || "{}");
+
+      const report = {};
+      const typeSet = new Set();
+
+      for (const user in rawData) {
+        const userDates = rawData[user];
+        for (const date in userDates) {
+          const currentDate = parseDate(date);
+          if (currentDate >= startDate && currentDate <= endDate) {
+            const channels = userDates[date];
+
+            for (const channelName in channels) {
+              if (selectedChannel && selectedChannel !== channelName) continue;
+
+              const channelData = channels[channelName];
+              if (!channelData || !Array.isArray(channelData.entries)) continue;
+
+              channelData.entries.forEach(entry => {
+                const domain = entry.domain?.toLowerCase();
+                const type = entry.queryType?.trim() || entry.queryCategory?.trim();
+                if (!type) return;
+
+                if (!domain || domain === "works" || domain === "new learnings") return;
+                if (selectedDomain && domain !== selectedDomain) return;
+
+                const key = domain;
+                const column = type;
+
+                typeSet.add(column);
+
+                if (!report[key]) report[key] = {};
+                report[key][column] = (report[key][column] || 0) + 1;
+              });
+            }
+          }
+        }
+      }
+
+      const columns = Array.from(typeSet).sort();
+
+      // Build header
+      const headerRow = `<tr><th>Domain</th>${columns.map(col => `<th>${col}</th>`).join("")}</tr>`;
+      document.getElementById("reportHeader").innerHTML = headerRow;
+
+      // Build body
+      const bodyRows = Object.entries(report).map(([domain, counts]) => {
+        const rowCells = columns.map(col => counts[col] || 0).join("</td><td>");
+        return `<tr><td>${domain}</td><td>${rowCells}</td></tr>`;
+      });
+      document.getElementById("reportBody").innerHTML =
+        bodyRows.length ? bodyRows.join("") :
+        `<tr><td colspan="${columns.length + 1}">No data for selected filters.</td></tr>`;
+
+      // Build Chart
+      const chartCanvas = document.getElementById("reportChart");
+      const chartData = {
+        labels: Object.keys(report),
+        datasets: columns.map((col, i) => ({
+          label: col,
+          data: Object.values(report).map(domainData => domainData[col] || 0),
+          backgroundColor: `hsl(${i * 60}, 70%, 60%)`
+        }))
+      };
+
+      if (window.reportChartInstance) {
+        window.reportChartInstance.destroy();
+      }
+
+      window.reportChartInstance = new Chart(chartCanvas, {
+        type: "bar",
+        data: chartData,
+        options: {
+          responsive: true,
+          plugins: {
+            title: {
+              display: true,
+              text: "Report Chart by Domain and Query Type"
+            }
+          },
+          scales: {
+            x: { stacked: true },
+            y: { stacked: true, beginAtZero: true }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

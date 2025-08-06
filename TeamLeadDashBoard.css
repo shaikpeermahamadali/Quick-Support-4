@@ -1,0 +1,199 @@
+/* Reset and base styles */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #fff;
+    padding: 0;
+  }
+  
+  /* Main layout */
+  .main {
+    display: flex;
+    height: 100vh;
+  }
+  
+  /* Sidebar */
+  #slideBar {
+    width: 300px;
+    background-color: #003366;
+    color: white;
+    padding: 20px;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  #slideBar h1 {
+    font-size: 26px;
+    margin-bottom: 30px;
+    color: #fff;
+  }
+  
+  /* Sidebar buttons */
+  #insideSliderBar {
+    display: grid;
+    gap: 20px;
+  }
+  
+  #insideSliderBar button {
+    background-color: #e9e7e7;
+    color: black;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  
+  #insideSliderBar button:hover {
+    background-color: #fff;
+  }
+  
+  /* Content area */
+  .slidebarContents {
+    flex-grow: 1;
+    padding: 30px;
+  }
+  
+  .TeamWork-container,
+  .DailyWorkUpdateManager-container,
+  .report-container  {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 cards per row */
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding-top: 20px;
+  }
+  
+  .card {
+    background-color: #d9d9d9;
+    padding: 40px 20px;
+    border-radius: 16px;
+    font-weight: bold;
+    font-size: 18px;
+    color: black;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .card:hover {
+    background-color: #c4c4c4;
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  .card:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Headings inside content */
+  /* .TeamWork-container h1,
+  .DailyWorkUpdateManager-container h1,
+  .report-container h1,
+  .TeamRegistrations-container h1 {
+    font-size: 26px;
+    margin-bottom: 30px;
+    text-align: center;
+    color: #32036f;
+  } */
+  
+  /* Registration Form Container */
+  .container {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    width: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    margin-top: 5px;
+  }
+  
+  .container label {
+    margin-top: 10px;
+    display: block;
+    font-weight: bold;
+  }
+  
+  .container input,
+  .container select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+  }
+  
+  .container button {
+    width: 100%;
+    padding: 10px;
+    background-color: #003366;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  
+  .container button:hover {
+    background-color: #003366;
+  }
+  
+  .TeamRegistrations-container {
+    justify-content: center;
+  }
+  h1 {
+    text-align: center;
+    font-size: 26px;
+    color: #003366;
+    margin-bottom: 30px;
+    font-weight: bold;
+  }
+  
+  .toast-notification {
+    position: fixed;
+    top: 20px;
+    right: -400px; /* Start off-screen */
+    background-color: #f44336; /* Red for error */
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    animation: slideIn 0.5s forwards;
+  }
+  
+  /* Slide in from right */
+  @keyframes slideIn {
+    to {
+      right: 20px;
+    }
+  }
+  
+  /* Slide out to right */
+  .toast-exit {
+    animation: slideOut 0.5s forwards;
+  }
+  
+  @keyframes slideOut {
+    to {
+      right: -400px;
+      opacity: 0;
+    }
+  }
+
+  .slidebarContents h3{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    display: none;
+ }

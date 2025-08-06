@@ -1,0 +1,625 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, sans-serif;
+  }
+  
+  body {
+    background-color: #fff;
+    padding: 40px;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  h1 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #000;
+  }
+  .sopform {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 15px;
+      position: relative;
+    }
+    .sopform .delete-button{
+      display: flex;
+      flex-direction: row;
+    }
+    .sopform label {
+      margin-bottom: 6px;
+      font-weight: bold;
+      position: relative;
+      font-size: 20px;
+      z-index: 1;
+    }
+    
+    
+    .sopform {
+      position: relative;
+      
+    }
+    
+    .sopform .delete-button {
+      position: absolute;
+      top: 41px; /* adjust as needed depending on label height */
+      right: 10px;
+      padding: 10px 10px;
+      background-color: #003366;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+  font-size: 15px;
+      font-weight: bold;
+    }
+    
+   
+    
+    .search-container {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0;
+    }
+    
+    .search-box {
+      display: flex;
+      align-items: center;
+      border: 2px solid #003366;
+      border-radius: 25px;
+      padding: 5px 15px;
+      background-color: white;
+    }
+    
+    .search-box input {
+      border: none;
+      outline: none;
+      padding: 8px 10px;
+      font-size: 16px;
+    }
+    
+    .search-icon {
+      font-size: 18px;
+      margin-left: 10px;
+      color: #003366;
+    }
+    .add-sop-btn {
+      background-color: #003366;
+      color: white;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    
+    }
+    
+    .add-sop-btn:hover {
+      background-color: #003366;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto; /* centers content */
+      padding: 0 20px; /* minimal horizontal padding */
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+    
+    
+      /* Wrapper to align buttons horizontally */
+      .add_feild{
+        display: flex;
+        justify-content: center;   /* centers the buttons horizontally */
+        align-items: center;
+        gap: 20px;                  /* space between buttons */
+        margin-top: 40px;
+        margin-bottom: 40px;        /* some bottom spacing */
+      }
+      
+      /* Cancel button - red */
+      #cancel_add_sop {
+        background-color: #e71009;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+      
+      #cancel_add_sop:hover {
+        background-color: #c9302c;
+      }
+      
+      /* Add Field button - blue */
+      #add_feild {
+        background-color: #337ab7;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+      
+      #add_feild:hover {
+        background-color: #2e6da4;
+      }
+      
+      /* Submit button - green */
+      #submit_add_sop {
+        background-color: #5cb85c;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s ease;
+      }
+      
+      #submit_add_sop:hover {
+        background-color: #4cae4c;
+      }
+      
+      
+  
+      /* Popup background */
+    /* Popup overlay background */
+  .popup-overlay {
+    display: none; /* Hidden initially */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Darker blur for elegance */
+    
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+  
+  /* Popup content box */
+  .popup-content {
+  
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 12px;
+    width: 350px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  /* Label style */
+  .popup-content label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 600;
+    font-size: 18px;
+    color: #333;
+  }
+  
+  /* Input field */
+  .popup-content input {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 25px;
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+  
+  .popup-content input:focus {
+    border-color: #4a90e2;
+  }
+  
+  /* Buttons */
+  .popup-content button {
+    padding: 10px 18px;
+    font-size: 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  
+  /* Cancel Button */
+  #cancel {
+    background-color: #ccc;
+    color: #333;
+    margin-right: 10px;
+  }
+  
+  #cancel:hover {
+    background-color: #bbb;
+  }
+  
+  /* OK Button */
+  #okButton {
+    background-color: #1a237e;
+    color: white;
+  }
+  
+  #okButton:hover {
+    background-color: #030e47;
+  }
+  
+  /* Entry animation */
+  @keyframes fadeIn {
+    from {
+      transform: scale(0.9);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  
+      .card {
+        
+        border: 1px solid #ccc;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        background: #e9e7e7;
+      }
+      .card h3 {
+        margin-top: 0;
+      }
+      ul {
+        padding-left: 20px;
+      }
+  
+      .edit_button {
+        position: absolute;         /* This allows it to float inside the .card */
+        margin: auto;
+        right: 10px;                /* Push it to top right */
+        padding: 6px 12px;
+        border: none;
+        background-color: #007bff;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-right: 15px;
+        
+      }
+  
+      /* Base reset */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, sans-serif;
+  }
+  
+  body {
+    background-color: #fff;
+    padding: 40px;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  h1 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #000;
+  }
+  
+  /* Search + Button layout */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  /* Search box */
+  .search-box {
+    display: flex;
+    align-items: center;
+    border: 2px solid #003366;
+    border-radius: 25px;
+    padding: 5px 15px;
+    background-color: white;
+    flex: 1;
+    max-width: 600px;
+    margin: 0 auto; /* center horizontally */
+  }
+  
+  .search-box input {
+    border: none;
+    outline: none;
+    padding: 8px 10px;
+    font-size: 16px;
+    flex: 1;
+  }
+  .search-icon {
+    font-size: 18px;
+    margin-left: 10px;
+    color: #003366;
+  }
+  
+  /* Add SOP button */
+  .add-sop-btn {
+    background-color: #003366;
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  .add-sop-btn:hover {
+    background-color: #003366;
+  }
+  
+  /* SOP cards grid */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto; /* centers content */
+    padding: 0 20px; /* minimal horizontal padding */
+  }
+  
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+  
+  .search-bar {
+    flex-grow: 1;
+    max-width: 400px;
+    margin-right: 20px;
+  }
+  
+  .sop-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* exactly 4 cards per row */
+    gap: 30px;
+    margin-top: 20px;
+    padding: 0 20px; /* Match the container's horizontal padding */
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+  }
+  
+  .sop-card {
+    background-color: #d9d9d9;
+    padding: 40px 20px;
+    border-radius: 16px;
+    font-weight: bold;
+    font-size: 18px;
+    color: black;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  /* Hover effect */
+  .sop-card:hover {
+    background-color: #c4c4c4;
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Click (active) effect */
+  .sop-card:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+  
+  .toast-notification {
+    position: fixed;
+    top: 20px;
+    right: -400px; /* Start off-screen */
+    background-color: #f44336; /* Red for error */
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    animation: slideIn 0.5s forwards;
+  }
+  
+  /* Slide in from right */
+  @keyframes slideIn {
+    to {
+      right: 20px;
+    }
+  }
+  
+  /* Slide out to right */
+  .toast-exit {
+    animation: slideOut 0.5s forwards;
+  }
+  
+  @keyframes slideOut {
+    to {
+      right: -400px;
+      opacity: 0;
+    }
+  }
+  
+  /* Shared wrapper for consistent alignment */
+  .main-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 10px;
+  }
+  
+  /* Top bar holding search and Add SOP button */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  
+  /* Optional: spacing for search input */
+  .search-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  /* Your existing styles for SOP details */
+  #sop-details {
+    padding: 20px;
+    font-family: sans-serif;
+    line-height: 1.5;
+  }
+  
+  #sop-details h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: black;
+  }
+  
+  .sop-detail-block {
+    background: #f7f7f7;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.05);
+  }
+  
+  .sop-detail-item {
+    margin-bottom: 16px;
+  }
+  
+  .sop-detail-item strong {
+    display: block;
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 5px;
+  }
+  
+  .sop-detail-item p {
+    padding-left: 10px;
+    color: #161515;
+    font-size: 20px;
+    white-space: pre-wrap;
+  }
+  
+  /* Back Button styling */
+  .edit {
+    margin-left: auto; /* pushes the button to the right */
+    background-color: #1a237e;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    display: block; /* ensures margin-left:auto works */
+  }
+  .edit:hover {
+    background-color: #3949ab;
+    transform: translateY(-2px);
+  }
+  .edit:active {
+    transform: scale(0.96);
+    background-color: #303f9f;
+  }
+  .backButton {
+    background-color: #003366;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+  
+  .backButton:hover {
+    background-color: #003366;
+    
+  }
+  
+  .backButton:active {
+    transform: scale(0.96);
+    background-color: #303f9f;
+  }
+  .editable {
+    min-height: 50px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    font-size: 16px;
+    font-family: sans-serif;
+  }
+  
+  .backButtons {
+    background-color: #1a237e;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 10px;
+    margin-right: 10px;
+    margin-bottom: 20px;
+    cursor: pointer;
+  }
+  .backButtons:hover {
+    background-color: #3949ab;
+    transform: translateY(-2px);
+  }
+  
+  .backButtons:active {
+    transform: scale(0.96);
+    background-color: #303f9f;
+  }
+  .edit-button-wrapper {
+    position: absolute;
+   
+    right: 80px;
+    display: flex;
+    gap: 10px;
+  }
+  .edit-button-wrapper button {
+    background-color: #1a237e;
+    color: white;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  

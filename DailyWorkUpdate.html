@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Daily Activity Submission</title>
+  <link rel="stylesheet" href="DailyWorkUpdate.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>Daily Support Work Log</h2>
+    <form id="activityForm" onsubmit="return submitActivity(event)">
+      <label for="activityDate">Date</label>
+      <input type="date" id="activityDate" name="activityDate" required>
+
+      <label for="whatsappQueries">WhatsApp Queries</label>
+      <textarea id="whatsappQueries" name="whatsappQueries" rows="3" ></textarea>
+
+      <label for="whatsappAssisted">WhatsApp Assisted</label>
+      <textarea id="whatsappAssisted" name="whatsappAssisted" rows="3" ></textarea>
+
+      <label for="emailQueries">Email Queries</label>
+      <textarea id="emailQueries" name="emailQueries" rows="3" ></textarea>
+
+      <label for="emailCount">Email Count</label>
+      <textarea id="emailCount" name="emailCount" rows="2" ></textarea>
+
+      <label for="exotelCalls">Exotel Calls</label>
+      <textarea id="exotelCalls" name="exotelCalls" rows="2" ></textarea>
+
+      <label for="otherWorks">Other Works</label>
+      <textarea id="otherWorks" name="otherWorks" rows="3"></textarea>
+
+      <label for="newLearning">New Learning</label>
+      <textarea id="newLearning" name="newLearning" rows="3"></textarea>
+
+      <button type="submit">Submit</button>
+
+      <div id="successMsg" class="success-message">Submitted successfully!</div>
+      <div id="errorMsg" class="error-message">Error submitting. Please try again.</div>
+    </form>
+  </div>
+
+  <script src="DailyWorkUpdate.js"></script>
+</body>
+</html>

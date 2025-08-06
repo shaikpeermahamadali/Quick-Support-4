@@ -1,0 +1,125 @@
+/* Base reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, sans-serif;
+  }
+  
+  body {
+    background-color: #fff;
+    padding: 40px;
+  }
+  
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  h1 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #000;
+  }
+  
+  /* Search + Button layout */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  /* Search box */
+  .search-box {
+    display: flex;
+    align-items: center;
+    border: 2px solid #003366;
+    border-radius: 25px;
+    padding: 5px 15px;
+  }
+  
+  .search-box input {
+    border: none;
+    outline: none;
+    padding: 8px 10px;
+    font-size: 16px;
+  }
+  
+  .search-icon {
+    font-size: 18px;
+    margin-left: 10px;
+    color: #003366;
+  }
+  
+  /* Add SOP button */
+  .add-sop-btn {
+    background-color: #004a99;
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  .add-sop-btn:hover {
+    background-color: #003366;
+  }
+  
+  /* SOP cards grid */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto; /* centers content */
+    padding: 0 20px; /* minimal horizontal padding */
+  }
+  
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+  
+  .search-bar {
+    flex-grow: 1;
+    max-width: 400px;
+    margin-right: 20px;
+  }
+  
+  .sop-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* exactly 4 per row */
+    gap: 30px;
+    
+  }
+  
+  .sop-card {
+    background-color: #d9d9d9;
+    padding: 40px 20px;
+    border-radius: 16px;
+    font-weight: bold;
+    font-size: 18px;
+    color: black;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  /* Hover effect */
+  .sop-card:hover {
+    background-color: #c4c4c4;
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Click (active) effect */
+  .sop-card:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
